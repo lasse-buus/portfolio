@@ -33,5 +33,6 @@
   "31": "hello.js",
   "32": "postcss.config.js",
   "33": "@sanity/cli@^2.21.7",
-  "34": "sweetalert2"
+  "34": "sweetalert2",
+  "35": "Highlight.js"
 }

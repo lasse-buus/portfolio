@@ -1,17 +1,17 @@
-# Graph Report - developer-portfolio  (2026-11-03)
+# Graph Report - developer-portfolio  (2026-11-26)
 
 ## Corpus Check
-- 60 files · ~22,727 words
+- 60 files · ~22,672 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 55 file(s) not represented in the graph (top: .css 13, .woff2 12, .woff 10)
 
 ## Summary
-- 319 nodes · 660 edges · 35 communities (16 shown, 19 thin omitted)
+- 319 nodes · 657 edges · 36 communities (16 shown, 20 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 4 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `920ef20b`
+- Built from commit: `e6a9a1ea`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -66,24 +66,24 @@
   pages/about.js → components/ContainerBlock.js
 - `experience()` --calls--> `ContainerBlock()`  [EXTRACTED]
   pages/experience.js → components/ContainerBlock.js
-- `Project()` --calls--> `ContainerBlock()`  [EXTRACTED]
-  pages/trips/[slug].js → components/ContainerBlock.js
 - `Home()` --calls--> `Hero()`  [EXTRACTED]
   pages/index.js → components/frontpage/Hero.js
+- `Project()` --calls--> `Carousel()`  [EXTRACTED]
+  pages/trips/[slug].js → components/grid/Carousel.js
 - `About()` --calls--> `PageHeader()`  [EXTRACTED]
   pages/about.js → components/grid/PageHeader.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (35 total, 19 thin omitted)
+## Communities (36 total, 20 thin omitted)
 
 ### Community 0 - "ContainerBlock"
 Cohesion: 0.09
-Nodes (39): Contact(), details, ContainerBlock(), ContactCta(), FavouritePosts(), builder, FavouriteTrips(), formatDate() (+31 more)
+Nodes (40): Contact(), details, ContainerBlock(), ContactCta(), FavouritePosts(), builder, FavouriteTrips(), formatDate() (+32 more)
 
 ### Community 1 - "ref_react"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (24): AboutEducation(), AboutExperience(), AboutWork(), Row(), AboutMeHeader(), facts, CodeStack(), groups (+16 more)
 
 ### Community 2 - "Hero.js"
@@ -103,12 +103,12 @@ Cohesion: 0.17
 Nodes (12): @fortawesome/free-solid-svg-icons@^6.3.0, @headlessui/react@^2.2.9, postcss@^8.5.8, devDependencies, cross-env@^10.0.0, name, private, version (+4 more)
 
 ### Community 6 - "next"
-Cohesion: 0.12
-Nodes (14): ArrowButton, ArrowIcon(), FavouriteProjects(), Carousel(), Chevron(), pad(), defer(), Image() (+6 more)
+Cohesion: 0.14
+Nodes (12): ArrowButton, ArrowIcon(), FavouriteProjects(), Carousel(), Chevron(), pad(), defer(), Image() (+4 more)
 
 ### Community 7 - "startSwarm"
-Cohesion: 0.17
-Nodes (30): alpha(), clamp(), collectTasks(), CREW, easeInOut(), easeOut(), hasOwnText(), hasPaint() (+22 more)
+Cohesion: 0.16
+Nodes (31): alpha(), clamp(), collectTasks(), CREW, easeInOut(), easeOut(), hasOwnText(), hasPaint() (+23 more)
 
 ### Community 8 - "paths"
 Cohesion: 0.17
@@ -143,22 +143,22 @@ Cohesion: 0.67
 Nodes (3): engines, node, npm
 
 ## Knowledge Gaps
-- **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `next` to `ContainerBlock`, `ref_react`, `Hero.js`, `package.json`?**
-  _High betweenness centrality (0.163) - this node is a cross-community bridge._
+  _High betweenness centrality (0.164) - this node is a cross-community bridge._
 - **Should `ContainerBlock` be split into smaller, more focused modules?**
-  _Cohesion score 0.0912568306010929 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08978174603174603 - nodes in this community are weakly interconnected._
 - **Why does `dependencies` connect `dependencies` to `Hero.js`, `package.json`, `next`, `_app.js`, `getLatestRepos.js`, `tailwindcss`, `clsx`, `autoprefixer@^10.4.27`, `emailjs-com`, `@fortawesome/free-regular-svg-icons@^6.3.0`, `@fortawesome/react-fontawesome@^0.2.0`, `@fortawesome/fontawesome-svg-core@^6.3.0`, `react-dom@^19.2.0`, `moment@^2.29.1`, `@sanity/block-content-to-react`, `@sendgrid/mail@^8.1.6`, `react@^19.2.0`, `@sanity/cli@^2.21.7`, `sweetalert2`?**
   _High betweenness centrality (0.086) - this node is a cross-community bridge._
 - **Should `ref_react` be split into smaller, more focused modules?**
-  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
-- **Why does `startSwarm()` connect `startSwarm` to `ContainerBlock`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
+  _Cohesion score 0.11411411411411411 - nodes in this community are weakly interconnected._
 - **Should `cmsportfolio/package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.08374384236453201 - nodes in this community are weakly interconnected._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.125 - nodes in this community are weakly interconnected._
+- **Should `next` be split into smaller, more focused modules?**
+  _Cohesion score 0.14210526315789473 - nodes in this community are weakly interconnected._

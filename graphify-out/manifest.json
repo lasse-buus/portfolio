@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "components/about/AboutMeHeader.js": {
-    "mtime": 1792493353.1111202,
-    "seen": 1793231341.893544,
-    "ast_hash": "fac5ec884a1db78beec14d6498a4e004",
+    "mtime": 1795019682.0062487,
+    "seen": 1795689618.024451,
+    "ast_hash": "c2856df78003253713e6ab011c8e1143",
     "semantic_hash": ""
   },
   "components/about/CodeStack.js": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "pages/index.js": {
-    "mtime": 1793745167.58033,
-    "seen": 1793745371.9736981,
-    "ast_hash": "4425eef8f4fd8b953656f8d6aec60a54",
+    "mtime": 1795689622.6005838,
+    "seen": 1795689634.2183082,
+    "ast_hash": "89b37b3038b37ac505a84870251b6e02",
     "semantic_hash": ""
   },
   "pages/projects.js": {
@@ -594,9 +594,9 @@
     "semantic_hash": ""
   },
   "pages/_document.js": {
-    "mtime": 1793745081.5046117,
-    "seen": 1793745371.9736881,
-    "ast_hash": "78e526425cbfd0d0568b3c4324912a5f",
+    "mtime": 1795689615.739961,
+    "seen": 1795689618.024478,
+    "ast_hash": "808638cdd89f5da73eb416e444d18f1d",
     "semantic_hash": ""
   },
   "cmsportfolio/package-lock.json": {
