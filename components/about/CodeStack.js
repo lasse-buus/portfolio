@@ -4,7 +4,7 @@ import userData from "@constants/data";
 import Section from "@components/grid/Section";
 
 // Black logos that need flipping in dark mode
-const INVERT_IN_DARK = new Set(["NextJS", "GitHub", "WordPress"]);
+const INVERT_IN_DARK = new Set(["NextJS", "GitHub", "WordPress", "Payload CMS"]);
 
 const groups = [
 	{ label: "Code", items: userData.frontendCode.map((s) => ({ name: s.language, url: s.url })) },

@@ -1,7 +1,7 @@
-# Graph Report - developer-portfolio  (2026-11-26)
+# Graph Report - developer-portfolio  (2026-12-01)
 
 ## Corpus Check
-- 60 files · ~22,672 words
+- 60 files · ~23,007 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 55 file(s) not represented in the graph (top: .css 13, .woff2 12, .woff 10)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e6a9a1ea`
+- Built from commit: `66cfb828`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

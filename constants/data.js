@@ -14,7 +14,7 @@ const userData = {
 		"Frontend Developer",
 		"UX/UI Designer",
 		"Design systems",
-		"React · Next.js · TypeScript",
+		"React · Next.js · TypeScript · PHP",
 		"Sanity · WordPress",
 		"Oslo, Norway",
 	],
@@ -76,6 +76,22 @@ const userData = {
 		{
 			language: "NextJS",
 			url: "/skills/nextjs.svg",
+		},
+		{
+			language: "TypeScript",
+			url: "/skills/typescript.svg",
+		},
+		{
+			language: "Sanity",
+			url: "/skills/sanity.svg",
+		},
+		{
+			language: "Payload CMS",
+			url: "/skills/payload.svg",
+		},
+		{
+			language: "Shopify Liquid",
+			url: "/skills/shopify.svg",
 		},
 		{
 			language: "jQuery",
@@ -142,7 +158,7 @@ const userData = {
 		{
 			title: "Frontend Developer (In Office)",
 			company: "Nettmaker / Norway - Oslo",
-			date: "May 2019 - Present",
+			date: "May 2019 - March 2026",
 			content:
 				"Working on web applications and occasionally leading the development team. Convert designs into real world applications and pages using multiple front-end technologies. Occasionally working on e-commerce solutions.",
 		},

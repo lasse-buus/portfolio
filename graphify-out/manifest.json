@@ -114,9 +114,9 @@
     "semantic_hash": ""
   },
   "components/about/CodeStack.js": {
-    "mtime": 1792493353.1113148,
-    "seen": 1793231341.893545,
-    "ast_hash": "f4cc3e555e1ef14f7bb78cac556a92bc",
+    "mtime": 1796119564.4512517,
+    "seen": 1796119571.482569,
+    "ast_hash": "d885969269261d413c2d4e57a54f1f39",
     "semantic_hash": ""
   },
   "components/frontpage/ContactCta.js": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "components/frontpage/LatestCode.js": {
-    "mtime": 1792493353.1126683,
-    "seen": 1793231341.893551,
-    "ast_hash": "1e0c387f240cdaad7f0e8dac20745b3c",
+    "mtime": 1796119628.7822335,
+    "seen": 1796119634.847336,
+    "ast_hash": "8717016acb40bfcf6c6048acb286ecae",
     "semantic_hash": ""
   },
   "components/frontpage/Services.js": {
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "constants/data.js": {
-    "mtime": 1792493353.1146684,
-    "seen": 1793231341.893558,
-    "ast_hash": "8a2a953414fd305016a4a2b8f2656630",
+    "mtime": 1796119564.4497504,
+    "seen": 1796119571.4825861,
+    "ast_hash": "0ba59688b268a4a20da3837480ed6937",
     "semantic_hash": ""
   },
   "hooks/useIsomorphicLayoutEffect.js": {
@@ -597,6 +597,30 @@
     "mtime": 1795689615.739961,
     "seen": 1795689618.024478,
     "ast_hash": "808638cdd89f5da73eb416e444d18f1d",
+    "semantic_hash": ""
+  },
+  "public/skills/payload.svg": {
+    "mtime": 1796119559.1359067,
+    "seen": 1796119571.48265,
+    "ast_hash": "037a0463ffe9cf046b4c113dd3b46169",
+    "semantic_hash": ""
+  },
+  "public/skills/sanity.svg": {
+    "mtime": 1796119559.135319,
+    "seen": 1796119571.482653,
+    "ast_hash": "9b8650b00b3b0a6ffb168a7eb46bfbb0",
+    "semantic_hash": ""
+  },
+  "public/skills/shopify.svg": {
+    "mtime": 1796119559.136915,
+    "seen": 1796119571.482655,
+    "ast_hash": "f6f8f5fb0a268cb3f665701c045a54c9",
+    "semantic_hash": ""
+  },
+  "public/skills/typescript.svg": {
+    "mtime": 1796119559.133954,
+    "seen": 1796119571.48266,
+    "ast_hash": "b020ddcf900fec795ade65dc162a562d",
     "semantic_hash": ""
   },
   "cmsportfolio/package-lock.json": {

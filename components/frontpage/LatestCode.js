@@ -1,5 +1,5 @@
 import React from "react";
-import { SiFigma, SiReact, SiNextdotjs, SiTailwindcss, SiSanity, SiWordpress } from "react-icons/si";
+import { SiFigma, SiReact, SiNextdotjs, SiTailwindcss, SiSanity, SiWordpress, SiTypescript, SiPayloadcms, SiShopify, SiPhp } from "react-icons/si";
 import userData from "@constants/data";
 import Section, { SectionLink, ArrowIcon } from "@components/grid/Section";
 
@@ -17,9 +17,13 @@ const STACK = [
 	{ name: "Figma", Icon: SiFigma },
 	{ name: "React", Icon: SiReact },
 	{ name: "Next.js", Icon: SiNextdotjs },
+	{ name: "TypeScript", Icon: SiTypescript },
 	{ name: "Tailwind", Icon: SiTailwindcss },
 	{ name: "Sanity", Icon: SiSanity },
+	{ name: "Payload CMS", Icon: SiPayloadcms },
+	{ name: "PHP", Icon: SiPhp },
 	{ name: "WordPress", Icon: SiWordpress },
+	{ name: "Shopify Liquid", Icon: SiShopify },
 ];
 
 const formatDate = (iso) =>
@@ -84,7 +88,7 @@ export default function LatestCode({ repositories, index, total }) {
 			{/* Stack strip */}
 			<div className="border-t border-line">
 				<p className="py-3 text-center border-b label border-line">Designed and built with</p>
-				<ul className="grid grid-cols-3 gap-px md:grid-cols-6 bg-line">
+				<ul className="grid grid-cols-2 gap-px md:grid-cols-5 bg-line">
 					{STACK.map((tool) => (
 						<li key={tool.name} className="flex items-center justify-center gap-3 h-14 bg-page">
 							<tool.Icon size={16} className="text-ink" aria-hidden="true" />
