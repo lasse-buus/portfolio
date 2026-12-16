@@ -2,7 +2,7 @@ import imageUrlBuilder from "@sanity/image-url";
 import ContainerBlock from "../../components/ContainerBlock";
 import Link from "next/link";
 import PageHeader from "@components/grid/PageHeader";
-import client from "@lib/sanity";
+import { sanityConfig } from "@lib/sanityConfig";
 import Carousel from "@components/grid/Carousel";
 
 const DISPLAY_MODES = {
@@ -12,7 +12,7 @@ const DISPLAY_MODES = {
 };
 
 export const Project = ({ title, images = [], date, slug, zoom }) => {
-	const builder = imageUrlBuilder(client);
+	const builder = imageUrlBuilder(sanityConfig);
 	const urlFor = (source) => builder.image(source);
 
 	const safeImages = Array.isArray(images) ? images.filter((image) => image && image.asset) : [];

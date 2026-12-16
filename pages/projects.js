@@ -1,10 +1,11 @@
 import imageUrlBuilder from "@sanity/image-url";
+import { sanityConfig } from "@lib/sanityConfig";
 import ContainerBlock from "../components/ContainerBlock";
 import PageHeader from "@components/grid/PageHeader";
 import Section from "@components/grid/Section";
 import MediaCard from "@components/grid/MediaCard";
 
-const builder = imageUrlBuilder({ projectId: "vn88o3gc", dataset: "production" });
+const builder = imageUrlBuilder(sanityConfig);
 
 export default function Projects({ projects }) {
 	const items = [...projects].sort((a, b) => (a.title > b.title ? 1 : -1));

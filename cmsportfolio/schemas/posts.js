@@ -17,6 +17,13 @@ export default {
 			description: "What's the status of the post?",
 		},
 		{
+			name: "excerpt",
+			title: "Excerpt",
+			type: "text",
+			rows: 3,
+			description: "Optional. One or two sentences shown under the title on the front page.",
+		},
+		{
 			name: "image",
 			title: "Post image",
 			type: "image",

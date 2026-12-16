@@ -3,9 +3,9 @@ import ContainerBlock from "../components/ContainerBlock";
 import PageHeader from "@components/grid/PageHeader";
 import Section from "@components/grid/Section";
 import MediaCard from "@components/grid/MediaCard";
-import client from "@lib/sanity";
+import { sanityConfig } from "@lib/sanityConfig";
 
-const builder = imageUrlBuilder(client);
+const builder = imageUrlBuilder(sanityConfig);
 
 const formatDate = (iso) =>
 	iso ? new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric" }).format(new Date(iso)) : "";

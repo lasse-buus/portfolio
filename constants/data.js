@@ -281,7 +281,7 @@ const userData = {
 		instagram: "https://www.instagram.com/lassebuus/",
 		twitter: "https://twitter.com/lassebuus",
 		linkedin: "https://www.linkedin.com/in/lasse-buus-nielsen-6aaa42a2/",
-		github: "https://github.com/Lassebuus",
+		github: "https://github.com/lasse-buus",
 		facebook: "https://www.facebook.com/Lassebuuus/",
 	},
 };

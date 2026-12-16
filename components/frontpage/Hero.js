@@ -3,18 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import userData from "@constants/data";
 import PlayingNow from "../spotify/PlayingNow";
-
-/*
- * Everything decorative is placed on the 64px blueprint grid, measured
- * from the centre line, so tiles and labels sit exactly inside cells.
- */
-const CELL = 64;
-const cellStyle = (col, row, w = 1, h = 1) => ({
-	left: `calc(50% + ${col * CELL + 1}px)`,
-	top: `${row * CELL + 1}px`,
-	width: `${w * CELL - 1}px`,
-	height: `${h * CELL - 1}px`,
-});
+import { cellStyle } from "@components/grid/cells";
 
 function OsloClock() {
 	const [now, setNow] = useState(null);

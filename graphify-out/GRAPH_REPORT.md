@@ -1,33 +1,33 @@
-# Graph Report - developer-portfolio  (2026-12-01)
+# Graph Report - developer-portfolio  (2026-12-16)
 
 ## Corpus Check
-- 60 files · ~23,007 words
+- 66 files · ~28,276 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 55 file(s) not represented in the graph (top: .css 13, .woff2 12, .woff 10)
+- Unclassified: 56 file(s) not represented in the graph (top: .woff2 13, .css 13, .woff 10)
 
 ## Summary
-- 319 nodes · 657 edges · 36 communities (16 shown, 20 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 4 edges (avg confidence: 0.85)
+- 364 nodes · 738 edges · 36 communities (17 shown, 19 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `66cfb828`
+- Built from commit: `2c59813c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - ContainerBlock
-- ref_react
-- Hero.js
+- Section
+- index.js
 - cmsportfolio/package.json
 - dependencies
 - package.json
-- next
+- ref_react
 - startSwarm
 - paths
 - _app.js
 - schema.js
-- getLatestRepos.js
+- Handoff: new front page sections for lassebuus.no
 - tailwindcss
 - clsx
 - overrides
@@ -36,75 +36,76 @@
 - engines
 - README.md
 - tsconfig.json
-- autoprefixer@^10.4.27
+- ContainerBlock.js
 - emailjs-com
-- @fortawesome/free-regular-svg-icons@^6.3.0
+- autoprefixer@^10.4.27
 - @fortawesome/react-fontawesome@^0.2.0
-- @fortawesome/fontawesome-svg-core@^6.3.0
+- axios
+- @fortawesome/free-regular-svg-icons@^6.3.0
+- postcss@^8.5.8
 - react-dom@^19.2.0
-- moment@^2.29.1
-- @sanity/block-content-to-react
-- @sendgrid/mail@^8.1.6
+- @sanity/client
 - react@^19.2.0
-- @sanity/cli@^2.21.7
+- @sendgrid/mail@^8.1.6
 - sweetalert2
+- @tailwindcss/aspect-ratio@^0.4.0
 
 ## God Nodes (most connected - your core abstractions)
-1. `Section()` - 27 edges
-2. `ContainerBlock()` - 23 edges
+1. `ContainerBlock()` - 23 edges
+2. `next` - 22 edges
 3. `startSwarm()` - 20 edges
-4. `next` - 20 edges
-5. `PageHeader()` - 17 edges
-6. `buildText()` - 12 edges
-7. `MediaCard()` - 12 edges
+4. `PageHeader()` - 18 edges
+5. `Section()` - 17 edges
+6. `Handoff: new front page sections for lassebuus.no` - 13 edges
+7. `buildText()` - 12 edges
 8. `userData` - 12 edges
 9. `drag()` - 10 edges
 10. `run()` - 10 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `Shared rules` --references--> `PageHeader()`  [INFERRED]
+  handoff.md → components/grid/PageHeader.js
+- `4. Trips (`FavouriteTrips.js`)` --references--> `cellStyle()`  [INFERRED]
+  handoff.md → components/grid/cells.js
+- `3. Code (`LatestCode.js`)` --references--> `getStaticProps()`  [INFERRED]
+  handoff.md → pages/index.js
 - `About()` --calls--> `ContainerBlock()`  [EXTRACTED]
   pages/about.js → components/ContainerBlock.js
-- `experience()` --calls--> `ContainerBlock()`  [EXTRACTED]
-  pages/experience.js → components/ContainerBlock.js
-- `Home()` --calls--> `Hero()`  [EXTRACTED]
-  pages/index.js → components/frontpage/Hero.js
-- `Project()` --calls--> `Carousel()`  [EXTRACTED]
-  pages/trips/[slug].js → components/grid/Carousel.js
-- `About()` --calls--> `PageHeader()`  [EXTRACTED]
-  pages/about.js → components/grid/PageHeader.js
+- `ContactPage()` --calls--> `ContainerBlock()`  [EXTRACTED]
+  pages/contact.js → components/ContainerBlock.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (36 total, 20 thin omitted)
+## Communities (36 total, 19 thin omitted)
 
 ### Community 0 - "ContainerBlock"
 Cohesion: 0.09
-Nodes (40): Contact(), details, ContainerBlock(), ContactCta(), FavouritePosts(), builder, FavouriteTrips(), formatDate() (+32 more)
+Nodes (29): ContainerBlock(), Carousel(), Chevron(), pad(), MediaCard(), RATIOS, PageHeader(), ArrowIcon() (+21 more)
 
-### Community 1 - "ref_react"
-Cohesion: 0.11
-Nodes (24): AboutEducation(), AboutExperience(), AboutWork(), Row(), AboutMeHeader(), facts, CodeStack(), groups (+16 more)
+### Community 1 - "Section"
+Cohesion: 0.19
+Nodes (16): AboutEducation(), AboutExperience(), AboutWork(), Row(), AboutMeHeader(), facts, CodeStack(), groups (+8 more)
 
-### Community 2 - "Hero.js"
-Cohesion: 0.36
-Nodes (7): cellStyle(), Hero(), OsloClock(), fetcher(), PlayingNow(), react-icons@^4.3.1, react-icons
+### Community 2 - "index.js"
+Cohesion: 0.08
+Nodes (44): ContactCta(), EmailTile(), SQUARES, Tile(), FavouritePosts(), builder, countWord(), FavouriteTrips() (+36 more)
 
 ### Community 3 - "cmsportfolio/package.json"
 Cohesion: 0.08
 Nodes (28): author, dependencies, prop-types@^15.7, react@18.3.1, react-dom@18.3.1, sanity@4.22.0, @sanity/vision@4.22.0, styled-components@^6.1.15 (+20 more)
 
 ### Community 4 - "dependencies"
-Cohesion: 0.12
-Nodes (16): dependencies, eslint-config-next@^16.0.1, @fortawesome/free-brands-svg-icons@^6.3.0, react-photoswipe-gallery@^4.0.0, react-scroll@^1.8.6, @sanity/client@^2.21.7, @sanity/image-url@^1.0.1, swr@^2.3.6 (+8 more)
+Cohesion: 0.11
+Nodes (18): dependencies, @fortawesome/fontawesome-svg-core@^6.3.0, @fortawesome/free-brands-svg-icons@^6.3.0, @fortawesome/free-solid-svg-icons@^6.3.0, next@16.1.6, react-icons@^4.3.1, react-photoswipe-gallery@^4.0.0, @sanity/block-content-to-react@^3.0.0 (+10 more)
 
 ### Community 5 - "package.json"
-Cohesion: 0.17
-Nodes (12): @fortawesome/free-solid-svg-icons@^6.3.0, @headlessui/react@^2.2.9, postcss@^8.5.8, devDependencies, cross-env@^10.0.0, name, private, version (+4 more)
-
-### Community 6 - "next"
 Cohesion: 0.14
-Nodes (12): ArrowButton, ArrowIcon(), FavouriteProjects(), Carousel(), Chevron(), pad(), defer(), Image() (+4 more)
+Nodes (14): eslint-config-next@^16.0.1, @headlessui/react@^2.2.9, moment@^2.29.1, react-scroll@^1.8.6, devDependencies, cross-env@^10.0.0, name, private (+6 more)
+
+### Community 6 - "ref_react"
+Cohesion: 0.13
+Nodes (10): ArrowButton, ArrowIcon(), Experience(), ExperienceCard(), FavouriteProjects(), defer(), Image(), isMobileConnection() (+2 more)
 
 ### Community 7 - "startSwarm"
 Cohesion: 0.16
@@ -115,12 +116,12 @@ Cohesion: 0.17
 Nodes (11): compilerOptions, baseUrl, paths, @components/*, @constants/*, @data/*, @hooks/*, @layouts/* (+3 more)
 
 ### Community 9 - "_app.js"
-Cohesion: 0.18
-Nodes (8): next-themes@^0.4.6, photoswipe@^5.4.4, @vercel/analytics@^1.3.2, @vercel/speed-insights@^1.2.0, next-themes, photoswipe, @vercel/analytics, @vercel/speed-insights
+Cohesion: 0.17
+Nodes (9): next-themes@^0.4.6, photoswipe@^5.4.4, @vercel/analytics@^1.3.2, @vercel/speed-insights@^1.2.0, satoshi, next-themes, photoswipe, @vercel/analytics (+1 more)
 
-### Community 11 - "getLatestRepos.js"
-Cohesion: 0.33
-Nodes (5): getLatestRepos(), axios@^1.13.6, getStaticProps(), pickRepo(), axios
+### Community 11 - "Handoff: new front page sections for lassebuus.no"
+Cohesion: 0.14
+Nodes (13): 1. What I do (`Services.js`), 2. Articles (`FavouritePosts.js`), 3. Code (`LatestCode.js`), 4. Trips (`FavouriteTrips.js`), 5. Get in touch (`ContactCta.js`), Check before merging, Dark mode, Do these first (+5 more)
 
 ### Community 12 - "tailwindcss"
 Cohesion: 0.40
@@ -142,23 +143,27 @@ Nodes (3): getAccessToken(), handler(), notPlaying()
 Cohesion: 0.67
 Nodes (3): engines, node, npm
 
+### Community 21 - "ContainerBlock.js"
+Cohesion: 0.27
+Nodes (9): Footer(), socials, GithubIcon(), MoonIcon(), NAV_ITEMS, Navbar(), SunIcon(), fetcher() (+1 more)
+
 ## Knowledge Gaps
-- **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `next` to `ContainerBlock`, `ref_react`, `Hero.js`, `package.json`?**
-  _High betweenness centrality (0.164) - this node is a cross-community bridge._
+- **Why does `next` connect `ContainerBlock` to `Section`, `index.js`, `dependencies`, `package.json`, `ref_react`, `_app.js`, `ContainerBlock.js`?**
+  _High betweenness centrality (0.180) - this node is a cross-community bridge._
 - **Should `ContainerBlock` be split into smaller, more focused modules?**
-  _Cohesion score 0.08978174603174603 - nodes in this community are weakly interconnected._
-- **Why does `dependencies` connect `dependencies` to `Hero.js`, `package.json`, `next`, `_app.js`, `getLatestRepos.js`, `tailwindcss`, `clsx`, `autoprefixer@^10.4.27`, `emailjs-com`, `@fortawesome/free-regular-svg-icons@^6.3.0`, `@fortawesome/react-fontawesome@^0.2.0`, `@fortawesome/fontawesome-svg-core@^6.3.0`, `react-dom@^19.2.0`, `moment@^2.29.1`, `@sanity/block-content-to-react`, `@sendgrid/mail@^8.1.6`, `react@^19.2.0`, `@sanity/cli@^2.21.7`, `sweetalert2`?**
-  _High betweenness centrality (0.086) - this node is a cross-community bridge._
-- **Should `ref_react` be split into smaller, more focused modules?**
-  _Cohesion score 0.11411411411411411 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09200603318250378 - nodes in this community are weakly interconnected._
+- **Why does `dependencies` connect `dependencies` to `@sendgrid/mail@^8.1.6`, `sweetalert2`, `@tailwindcss/aspect-ratio@^0.4.0`, `package.json`, `_app.js`, `tailwindcss`, `clsx`, `emailjs-com`, `autoprefixer@^10.4.27`, `@fortawesome/react-fontawesome@^0.2.0`, `axios`, `@fortawesome/free-regular-svg-icons@^6.3.0`, `postcss@^8.5.8`, `react-dom@^19.2.0`, `@sanity/client`, `react@^19.2.0`?**
+  _High betweenness centrality (0.077) - this node is a cross-community bridge._
+- **Should `index.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.07924984875983061 - nodes in this community are weakly interconnected._
 - **Should `cmsportfolio/package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.08374384236453201 - nodes in this community are weakly interconnected._
 - **Should `dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.125 - nodes in this community are weakly interconnected._
-- **Should `next` be split into smaller, more focused modules?**
-  _Cohesion score 0.14210526315789473 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
+- **Should `package.json` be split into smaller, more focused modules?**
+  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._

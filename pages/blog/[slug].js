@@ -4,9 +4,9 @@ import Link from "next/link";
 import BlockContent from "@sanity/block-content-to-react";
 import ContainerBlock from "../../components/ContainerBlock";
 import PageHeader from "@components/grid/PageHeader";
-import client from "@lib/sanity";
+import { sanityConfig } from "@lib/sanityConfig";
 
-const builder = imageUrlBuilder(client);
+const builder = imageUrlBuilder(sanityConfig);
 
 const serializers = {
 	marks: {

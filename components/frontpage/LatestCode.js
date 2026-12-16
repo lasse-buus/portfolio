@@ -1,17 +1,20 @@
 import React from "react";
-import { SiFigma, SiReact, SiNextdotjs, SiTailwindcss, SiSanity, SiWordpress, SiTypescript, SiPayloadcms, SiShopify, SiPhp } from "react-icons/si";
+import {
+	SiFigma,
+	SiReact,
+	SiNextdotjs,
+	SiTailwindcss,
+	SiSanity,
+	SiWordpress,
+	SiTypescript,
+	SiPayloadcms,
+	SiShopify,
+	SiPhp,
+	SiGithub,
+} from "react-icons/si";
 import userData from "@constants/data";
-import Section, { SectionLink, ArrowIcon } from "@components/grid/Section";
-
-const LANGUAGE_COLORS = {
-	JavaScript: "#f1e05a",
-	TypeScript: "#3178c6",
-	PHP: "#4f5d95",
-	CSS: "#663399",
-	HTML: "#e34c26",
-	SCSS: "#c6538c",
-	Vue: "#41b883",
-};
+import SectionIntro from "@components/grid/SectionIntro";
+import { WEEKS } from "@lib/pushChart";
 
 const STACK = [
 	{ name: "Figma", Icon: SiFigma },
@@ -26,77 +29,105 @@ const STACK = [
 	{ name: "Shopify Liquid", Icon: SiShopify },
 ];
 
-const formatDate = (iso) =>
-	iso
-		? new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(iso))
-		: "—";
+// The name takes columns 1–6 of the 18-column grid; weeks fill 7–18.
+const weekCol = (week) => `${6 + week} / ${7 + week}`;
+const weeks = Array.from({ length: WEEKS }, (_, i) => i + 1);
 
-export default function LatestCode({ repositories, index, total }) {
+/**
+ * repositories come from layoutRepos() in getStaticProps:
+ * each has week (1–12), pushedLabel ("9 Dec") and shade (1 = newest push day).
+ */
+export default function LatestCode({ repositories, months }) {
 	const repos = repositories || [];
 
 	return (
-		<Section
-			index={index}
-			total={total}
-			label="Code"
-			action={
-				<SectionLink href={`https://github.com/${userData.githubUsername}`} external>
-					GitHub
-				</SectionLink>
-			}
-		>
-			{repos.length ? (
-				<div className="grid cell-grid sm:grid-cols-2 lg:grid-cols-3">
-					{repos.map((repo, i) => (
-						<a
-							key={repo.id}
-							href={repo.html_url}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="flex flex-col p-6 transition bg-page hover:bg-surface group min-h-[208px]"
-						>
-							<div className="flex items-center justify-between">
-								<span className="label">Repo / {String(i + 1).padStart(2, "0")}</span>
-								<span className="label">{formatDate(repo.pushed_at)}</span>
-							</div>
-							<h3 className="mt-6 font-mono text-base font-medium break-words text-ink">{repo.name}</h3>
-							<p
-								className={`mt-2 text-sm leading-relaxed ${repo.description ? "text-muted" : "text-faint"}`}
-								style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}
-							>
-								{repo.description || "No description yet."}
-							</p>
-							<div className="flex items-center justify-between pt-6 mt-auto">
-								<span className="flex items-center gap-2 text-xs text-muted">
-									<span
-										className="w-2 h-2 rounded-full"
-										style={{ background: LANGUAGE_COLORS[repo.language] || "var(--line-strong)" }}
-									/>
-									{repo.language || "Other"}
-								</span>
-								<span className="arrow">
-									<ArrowIcon />
-								</span>
-							</div>
-						</a>
-					))}
-				</div>
-			) : (
-				<p className="px-6 py-10 text-sm text-muted">Couldn&apos;t load repositories right now.</p>
-			)}
+		<section className="rule">
+			<div className="frame cross band">
+				<div className="inner">
+					<SectionIntro
+						label="Code"
+						title="What I've pushed lately"
+						action={
+							<a href={userData.socialLinks.github} target="_blank" rel="noopener noreferrer" className="btn">
+								<SiGithub size={16} aria-hidden="true" />
+								GitHub
+							</a>
+						}
+					/>
 
-			{/* Stack strip */}
-			<div className="border-t border-line">
-				<p className="py-3 text-center border-b label border-line">Designed and built with</p>
-				<ul className="grid grid-cols-2 gap-px md:grid-cols-5 bg-line">
-					{STACK.map((tool) => (
-						<li key={tool.name} className="flex items-center justify-center gap-3 h-14 bg-page">
-							<tool.Icon size={16} className="text-ink" aria-hidden="true" />
-							<span className="text-sm font-medium text-muted">{tool.name}</span>
-						</li>
-					))}
-				</ul>
+					{repos.length ? (
+						<div className="mt-[72px]">
+							{/* Month labels above the weeks (desktop) */}
+							<div className="hidden h-8 lg:grid grid-18" aria-hidden="true">
+								{(months || []).map(({ week, label }) => (
+									<span key={week} className="self-center pl-2 label meta place" style={{ "--col": weekCol(week) }}>
+										{label}
+									</span>
+								))}
+							</div>
+
+							<ul className="border-t border-line">
+								{repos.map((repo) => (
+									<li key={repo.id}>
+										<a
+											href={repo.html_url}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="flex items-stretch h-16 border-b lg:grid grid-18 border-line group"
+										>
+											<span
+												className="flex flex-col justify-center flex-1 min-w-0 pr-4 place"
+												style={{ "--col": "1 / 7", "--row": "1" }}
+											>
+												<span className="font-mono text-base font-medium truncate text-ink group-hover:underline">
+													{repo.name}
+												</span>
+												<span className="mt-0.5 label meta">{repo.language || "Other"}</span>
+											</span>
+
+											{weeks.map((week) => (
+												<span
+													key={week}
+													aria-hidden="true"
+													className={`hidden lg:block border-l border-line place ${week === WEEKS ? "border-r" : ""}`}
+													style={{ "--col": weekCol(week), "--row": "1" }}
+												/>
+											))}
+
+											<span
+												className="relative flex items-center justify-center flex-none w-16 lg:w-auto lg:ml-px place"
+												style={{
+													"--col": weekCol(repo.week),
+													"--row": "1",
+													background: `var(--push-${repo.shade})`,
+													color: `var(--push-${repo.shade}-fg)`,
+												}}
+											>
+												<span className="font-mono text-[11px]">
+													<span className="sr-only">Last push </span>
+													{repo.pushedLabel}
+												</span>
+											</span>
+										</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					) : (
+						<p className="mt-[72px] text-base text-muted">Couldn&apos;t load repositories right now.</p>
+					)}
+
+					{/* Tools */}
+					<ul className="flex flex-wrap justify-center max-w-[832px] mx-auto mt-28 gap-x-10 gap-y-6">
+						{STACK.map((tool) => (
+							<li key={tool.name} className="flex items-center gap-2.5">
+								<tool.Icon size={18} className="text-ink" aria-hidden="true" />
+								<span className="text-[17px] font-medium text-ink">{tool.name}</span>
+							</li>
+						))}
+					</ul>
+				</div>
 			</div>
-		</Section>
+		</section>
 	);
 }

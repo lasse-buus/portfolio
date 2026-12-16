@@ -6,12 +6,11 @@ import Hero from "../components/frontpage/Hero";
 import Services from "@components/frontpage/Services";
 import ContactCta from "@components/frontpage/ContactCta";
 import getLatestRepos from "@lib/getLatestRepos";
+import { layoutRepos, monthLabels } from "@lib/pushChart";
 import userData from "@constants/data";
 import client from "@lib/sanity";
 
-const TOTAL_SECTIONS = 5;
-
-export default function Home({ hero, repositories, posts, trips }) {
+export default function Home({ hero, repositories, months, posts, trips }) {
 	return (
 		<ContainerBlock
 			bleed
@@ -19,11 +18,11 @@ export default function Home({ hero, repositories, posts, trips }) {
 			description="Lasse Buus Nielsen — frontend developer and UX/UI designer based in Oslo, Norway."
 		>
 			<Hero hero={hero} />
-			<Services index={1} total={TOTAL_SECTIONS} />
-			<FavouritePosts posts={posts} index={2} total={TOTAL_SECTIONS} />
-			<LatestCode repositories={repositories} index={3} total={TOTAL_SECTIONS} />
-			<FavouriteTrips trips={trips} index={4} total={TOTAL_SECTIONS} />
-			<ContactCta index={5} total={TOTAL_SECTIONS} />
+			<Services />
+			<FavouritePosts posts={posts} />
+			<LatestCode repositories={repositories} months={months} />
+			<FavouriteTrips trips={trips} />
+			<ContactCta />
 		</ContainerBlock>
 	);
 }
@@ -36,34 +35,49 @@ const heroQuery = `*[_type == "hero"][0]{
 	"image": { "url": image.asset->url }
 }`;
 
-const postsQuery = `*[_type == "posts"] | order(releaseDate desc)[0...3]{
+// The newest post as a feature, then three rows
+const postsQuery = `*[_type == "posts"] | order(releaseDate desc)[0...4]{
 	title,
-	status,
 	slug,
+	releaseDate,
+	excerpt,
 	"imagefrontpage": { "url": imagefrontpage.asset->url }
 }`;
 
-const tripsQuery = `*[_type == "gallery"] | order(releaseDate desc)[0...3]{
+const tripsQuery = `*[_type == "gallery"] | order(releaseDate desc)[0...4]{
 	title,
 	slug,
 	releaseDate,
 	"images": images[0...1]
 }`;
 
-const pickRepo = ({ id, name, html_url, pushed_at, description, language }) => ({
+// Every trip, for "109 photos from nine trips since 2020"
+const tripStatsQuery = `*[_type == "gallery"]{ "n": count(images), releaseDate }`;
+
+const pickRepo = ({ id, name, html_url, pushed_at, language }) => ({
 	id,
 	name,
 	html_url,
 	pushed_at,
-	description: description ?? null,
 	language: language ?? null,
 });
 
+const summariseTrips = (all = []) => {
+	const years = all.map((t) => Number(t.releaseDate?.slice(0, 4))).filter(Boolean);
+	return {
+		trips: all.length,
+		photos: all.reduce((sum, t) => sum + (t.n || 0), 0),
+		since: years.length ? Math.min(...years) : null,
+	};
+};
+
 export async function getStaticProps() {
-	const [heroData, postsData, tripsData, repos] = await Promise.all([
+	const now = new Date();
+	const [heroData, postsData, tripsData, tripStats, repos] = await Promise.all([
 		client.fetch(heroQuery),
 		client.fetch(postsQuery),
 		client.fetch(tripsQuery),
+		client.fetch(tripStatsQuery),
 		getLatestRepos(userData, process.env.GITHUB_AUTH_TOKEN),
 	]);
 
@@ -71,8 +85,9 @@ export async function getStaticProps() {
 		props: {
 			hero: { heroData },
 			posts: { postsData },
-			trips: { tripsData },
-			repositories: (repos || []).map(pickRepo),
+			trips: { tripsData, stats: summariseTrips(tripStats) },
+			repositories: layoutRepos((repos || []).map(pickRepo), now),
+			months: monthLabels(now),
 		},
 		revalidate: 60,
 	};

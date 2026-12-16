@@ -20,7 +20,7 @@ module.exports = {
   darkMode: "class",
   theme: {
     fontFamily: {
-      sans: ['"Satoshi"', "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+      sans: ["var(--font-satoshi)", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
       mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       serif: ["ui-serif", "Georgia"],
     },
