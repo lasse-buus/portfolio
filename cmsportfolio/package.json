@@ -15,15 +15,24 @@
     "sanity"
   ],
   "dependencies": {
-    "@sanity/vision": "4.22.0",
+    "@sanity/vision": "^6.28.2",
     "prop-types": "^15.7",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "sanity": "4.22.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.28.2",
     "styled-components": "^6.1.15"
   },
   "repository": {
     "type": "git",
     "url": "git@github.com:lasse-buus/portfolio.git"
+  },
+  "overrides": {
+    "@oclif/core": {
+      "minimatch": "^11.0.8"
+    },
+    "@vercel/frameworks": {
+      "js-yaml": "^3.15.3",
+      "smol-toml": "^1.9.1"
+    }
   }
 }

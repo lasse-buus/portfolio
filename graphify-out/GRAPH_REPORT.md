@@ -1,28 +1,28 @@
-# Graph Report - developer-portfolio  (2026-12-16)
+# Graph Report - developer-portfolio  (2026-12-30)
 
 ## Corpus Check
-- 66 files · ~28,276 words
+- 66 files · ~28,291 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 56 file(s) not represented in the graph (top: .woff2 13, .css 13, .woff 10)
 
 ## Summary
-- 364 nodes · 738 edges · 36 communities (17 shown, 19 thin omitted)
+- 370 nodes · 744 edges · 35 communities (17 shown, 18 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2c59813c`
+- Built from commit: `6338623b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - ContainerBlock
-- Section
+- ref_react
 - index.js
 - cmsportfolio/package.json
 - dependencies
 - package.json
-- ref_react
+- next
 - startSwarm
 - paths
 - _app.js
@@ -36,17 +36,15 @@
 - engines
 - README.md
 - tsconfig.json
-- ContainerBlock.js
-- emailjs-com
-- autoprefixer@^10.4.27
-- @fortawesome/react-fontawesome@^0.2.0
+- ContactCta.js
+- @fortawesome/fontawesome-svg-core@^6.3.0
+- @headlessui/react@^2.2.9
 - axios
-- @fortawesome/free-regular-svg-icons@^6.3.0
-- postcss@^8.5.8
+- moment@^2.29.1
+- react-photoswipe-gallery
 - react-dom@^19.2.0
-- @sanity/client
-- react@^19.2.0
-- @sendgrid/mail@^8.1.6
+- react-scroll@^1.8.6
+- swr
 - sweetalert2
 - @tailwindcss/aspect-ratio@^0.4.0
 
@@ -71,41 +69,41 @@
   handoff.md → pages/index.js
 - `About()` --calls--> `ContainerBlock()`  [EXTRACTED]
   pages/about.js → components/ContainerBlock.js
-- `ContactPage()` --calls--> `ContainerBlock()`  [EXTRACTED]
-  pages/contact.js → components/ContainerBlock.js
+- `experience()` --calls--> `ContainerBlock()`  [EXTRACTED]
+  pages/experience.js → components/ContainerBlock.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (36 total, 19 thin omitted)
+## Communities (35 total, 18 thin omitted)
 
 ### Community 0 - "ContainerBlock"
-Cohesion: 0.09
-Nodes (29): ContainerBlock(), Carousel(), Chevron(), pad(), MediaCard(), RATIOS, PageHeader(), ArrowIcon() (+21 more)
+Cohesion: 0.11
+Nodes (29): Contact(), details, ContainerBlock(), MediaCard(), RATIOS, PageHeader(), ArrowIcon(), pad() (+21 more)
 
-### Community 1 - "Section"
-Cohesion: 0.19
-Nodes (16): AboutEducation(), AboutExperience(), AboutWork(), Row(), AboutMeHeader(), facts, CodeStack(), groups (+8 more)
+### Community 1 - "ref_react"
+Cohesion: 0.12
+Nodes (24): AboutEducation(), AboutExperience(), AboutWork(), Row(), AboutMeHeader(), facts, CodeStack(), groups (+16 more)
 
 ### Community 2 - "index.js"
-Cohesion: 0.08
-Nodes (44): ContactCta(), EmailTile(), SQUARES, Tile(), FavouritePosts(), builder, countWord(), FavouriteTrips() (+36 more)
+Cohesion: 0.11
+Nodes (34): FavouritePosts(), builder, countWord(), FavouriteTrips(), NUMBERS, SLOTS, SQUARES, TripCard() (+26 more)
 
 ### Community 3 - "cmsportfolio/package.json"
-Cohesion: 0.08
-Nodes (28): author, dependencies, prop-types@^15.7, react@18.3.1, react-dom@18.3.1, sanity@4.22.0, @sanity/vision@4.22.0, styled-components@^6.1.15 (+20 more)
+Cohesion: 0.07
+Nodes (34): author, dependencies, prop-types@^15.7, react@^19.3.1, react-dom@^19.3.1, sanity@^6.28.2, @sanity/vision@^6.28.2, styled-components@^6.1.15 (+26 more)
 
 ### Community 4 - "dependencies"
-Cohesion: 0.11
-Nodes (18): dependencies, @fortawesome/fontawesome-svg-core@^6.3.0, @fortawesome/free-brands-svg-icons@^6.3.0, @fortawesome/free-solid-svg-icons@^6.3.0, next@16.1.6, react-icons@^4.3.1, react-photoswipe-gallery@^4.0.0, @sanity/block-content-to-react@^3.0.0 (+10 more)
+Cohesion: 0.10
+Nodes (20): dependencies, emailjs-com@^3.2.0, eslint-config-next@^16.0.1, @fortawesome/free-brands-svg-icons@^6.3.0, @fortawesome/free-regular-svg-icons@^6.3.0, @fortawesome/free-solid-svg-icons@^6.3.0, @fortawesome/react-fontawesome@^0.2.0, next@^16.5.3 (+12 more)
 
 ### Community 5 - "package.json"
-Cohesion: 0.14
-Nodes (14): eslint-config-next@^16.0.1, @headlessui/react@^2.2.9, moment@^2.29.1, react-scroll@^1.8.6, devDependencies, cross-env@^10.0.0, name, private (+6 more)
+Cohesion: 0.12
+Nodes (16): autoprefixer@^10.4.27, postcss@^8.5.8, react@^19.2.0, react-icons@^4.3.1, @sanity/client@^2.21.7, devDependencies, cross-env@^10.0.0, react (+8 more)
 
-### Community 6 - "ref_react"
-Cohesion: 0.13
-Nodes (10): ArrowButton, ArrowIcon(), Experience(), ExperienceCard(), FavouriteProjects(), defer(), Image(), isMobileConnection() (+2 more)
+### Community 6 - "next"
+Cohesion: 0.15
+Nodes (11): ArrowButton, ArrowIcon(), FavouriteProjects(), Carousel(), Chevron(), pad(), defer(), Image() (+3 more)
 
 ### Community 7 - "startSwarm"
 Cohesion: 0.16
@@ -143,27 +141,27 @@ Nodes (3): getAccessToken(), handler(), notPlaying()
 Cohesion: 0.67
 Nodes (3): engines, node, npm
 
-### Community 21 - "ContainerBlock.js"
-Cohesion: 0.27
-Nodes (9): Footer(), socials, GithubIcon(), MoonIcon(), NAV_ITEMS, Navbar(), SunIcon(), fetcher() (+1 more)
+### Community 21 - "ContactCta.js"
+Cohesion: 0.25
+Nodes (10): ContactCta(), EmailTile(), SQUARES, Tile(), Hero(), OsloClock(), CELL, cellStyle() (+2 more)
 
 ## Knowledge Gaps
-- **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `ContainerBlock` to `Section`, `index.js`, `dependencies`, `package.json`, `ref_react`, `_app.js`, `ContainerBlock.js`?**
-  _High betweenness centrality (0.180) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `ContainerBlock`, `ref_react`, `index.js`, `dependencies`, `package.json`, `_app.js`, `ContactCta.js`?**
+  _High betweenness centrality (0.174) - this node is a cross-community bridge._
 - **Should `ContainerBlock` be split into smaller, more focused modules?**
-  _Cohesion score 0.09200603318250378 - nodes in this community are weakly interconnected._
-- **Why does `dependencies` connect `dependencies` to `@sendgrid/mail@^8.1.6`, `sweetalert2`, `@tailwindcss/aspect-ratio@^0.4.0`, `package.json`, `_app.js`, `tailwindcss`, `clsx`, `emailjs-com`, `autoprefixer@^10.4.27`, `@fortawesome/react-fontawesome@^0.2.0`, `axios`, `@fortawesome/free-regular-svg-icons@^6.3.0`, `postcss@^8.5.8`, `react-dom@^19.2.0`, `@sanity/client`, `react@^19.2.0`?**
-  _High betweenness centrality (0.077) - this node is a cross-community bridge._
+  _Cohesion score 0.10714285714285714 - nodes in this community are weakly interconnected._
+- **Why does `dependencies` connect `dependencies` to `sweetalert2`, `@tailwindcss/aspect-ratio@^0.4.0`, `package.json`, `_app.js`, `tailwindcss`, `clsx`, `@fortawesome/fontawesome-svg-core@^6.3.0`, `@headlessui/react@^2.2.9`, `axios`, `moment@^2.29.1`, `react-photoswipe-gallery`, `react-dom@^19.2.0`, `react-scroll@^1.8.6`, `swr`?**
+  _High betweenness centrality (0.074) - this node is a cross-community bridge._
+- **Should `ref_react` be split into smaller, more focused modules?**
+  _Cohesion score 0.11587301587301588 - nodes in this community are weakly interconnected._
 - **Should `index.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.07924984875983061 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10570824524312897 - nodes in this community are weakly interconnected._
 - **Should `cmsportfolio/package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.08374384236453201 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06722689075630252 - nodes in this community are weakly interconnected._
 - **Should `dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
-- **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1 - nodes in this community are weakly interconnected._
